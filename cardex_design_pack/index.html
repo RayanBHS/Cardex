@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardex & Liquid Glass UI Kit — Vibe Coding Design Pack</title>
+  <link rel="stylesheet" href="styles/cardex_system.css">
+  <style>
+    /* Layout showcase custom styles */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 140px 20px;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--cardex-glass-border);
+    }
+
+    .brand-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #FFF 0%, var(--cardex-primary-indigo) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    .brand-subtitle {
+      font-size: 14px;
+      color: var(--cardex-text-secondary);
+      margin-top: 4px;
+    }
+
+    .theme-toggle-btn {
+      padding: 10px 18px;
+      border-radius: var(--cardex-radius-pill);
+      border: 1px solid var(--cardex-glass-border);
+      background: var(--cardex-glass-bg);
+      backdrop-filter: blur(12px);
+      color: var(--cardex-text-primary);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: scale(1.05);
+      border-color: var(--cardex-primary-indigo);
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 40px 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    /* Code Export Modal / Section */
+    .code-section {
+      margin-top: 60px;
+      background: var(--cardex-surface);
+      border-radius: var(--cardex-radius-xl);
+      border: 1px solid var(--cardex-glass-border);
+      padding: 24px;
+    }
+
+    .code-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .code-tab-btn {
+      padding: 8px 16px;
+      border-radius: var(--cardex-radius-pill);
+      background: transparent;
+      border: 1px solid var(--cardex-glass-border);
+      color: var(--cardex-text-secondary);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .code-tab-btn.active {
+      background: var(--cardex-primary-indigo);
+      color: #FFF;
+      border-color: var(--cardex-primary-indigo);
+    }
+
+    .code-block-container {
+      position: relative;
+    }
+
+    pre {
+      background: #09090b;
+      color: #f1f5f9;
+      padding: 20px;
+      border-radius: var(--cardex-radius-md);
+      overflow-x: auto;
+      font-family: 'Fira Code', 'Courier New', Courier, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 6px 14px;
+      border-radius: var(--cardex-radius-pill);
+      background: var(--cardex-primary-indigo);
+      color: #FFF;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(94, 92, 230, 0.4);
+    }
+
+    .copy-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 24px;
+      border-radius: var(--cardex-radius-pill);
+      background: #34C759;
+      color: #FFF;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(52, 199, 89, 0.4);
+      transform: translateY(-100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 10000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header-bar">
+      <div>
+        <h1 class="brand-title">CARDEX VIBE PACK</h1>
+        <div class="brand-subtitle">Kit de Composants UI & Design System pour Applications Vibe Codées</div>
+      </div>
+      <button class="theme-toggle-btn" id="themeToggleBtn">🌙 Mode Clair / Sombre</button>
+    </header>
+
+    <!-- Cards Showcase Section -->
+    <section>
+      <h2 class="section-title">✨ Cartes Collector Cardex</h2>
+      <div class="grid-showcase">
+
+        <!-- 1. Apple Liquid Glass Cardex Card -->
+        <div class="cardex-glass cardex-card cardex-card-tilt" id="cardGlass">
+          <div class="cardex-media-box">
+            <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1000&auto=format&fit=crop" alt="PORSCHE 911 GT3 RS">
+            <div class="cardex-badge-floating">
+              <span>🇩🇪</span>
+              <span>PORSCHE</span>
+            </div>
+          </div>
+          <div class="cardex-title-bar">
+            <h3 class="cardex-title">911 GT3 RS</h3>
+            <div class="cardex-subtitle">Weissach Package • 525 CH</div>
+          </div>
+          <div class="cardex-specs-grid">
+            <div class="cardex-spec-item">
+              <span class="cardex-spec-value">312</span>
+              <span class="cardex-spec-label">KM/H</span>
+            </div>
+            <div class="cardex-spec-item">
+              <span class="cardex-spec-value">3.2s</span>
+              <span class="cardex-spec-label">0-100</span>
+            </div>
+            <div class="cardex-spec-item">
+              <span class="cardex-spec-value">525</span>
+              <span class="cardex-spec-label">CH</span>
+            </div>
+            <div class="cardex-spec-item">
+              <span class="cardex-spec-value">4.0L</span>
+              <span class="cardex-spec-label">CYL</span>
+            </div>
+            <div class="cardex-spec-item">
+              <span class="cardex-spec-value">330k</span>
+              <span class="cardex-spec-label">PRIX</span>
+            </div>
+            <div class="cardex-spec-item">
+              <span class="cardex-spec-value">99</span>
+              <span class="cardex-spec-label">OVR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Cyber Neon Cardex Card -->
+        <div class="cardex-cyber cardex-card-tilt" style="max-width: 480px; width: 100%;">
+          <div class="cardex-cyber-inner">
+            <div class="cardex-media-box" style="border: 1px solid rgba(0, 245, 212, 0.4);">
+              <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?q=80&w=1000&auto=format&fit=crop" alt="LAMBORGHINI REVUELTO">
+              <div class="cardex-badge-floating" style="background: rgba(88, 86, 214, 0.7); border-color: #00F5D4; color: #00F5D4;">
+                <span>🇮🇹</span>
+                <span>LAMBORGHINI</span>
+              </div>
+            </div>
+            <div class="cardex-title-bar">
+              <h3 class="cardex-title" style="background: linear-gradient(90deg, #00F5D4, #5E5CE6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">REVUELTO</h3>
+              <div class="cardex-subtitle" style="color: #00F5D4;">HYBRID V12 • 1015 CH</div>
+            </div>
+            <div class="cardex-specs-grid">
+              <div class="cardex-spec-item" style="background: #14151f;">
+                <span class="cardex-spec-value" style="color: #00F5D4;">350</span>
+                <span class="cardex-spec-label">KM/H</span>
+              </div>
+              <div class="cardex-spec-item" style="background: #14151f;">
+                <span class="cardex-spec-value" style="color: #00F5D4;">2.5s</span>
+                <span class="cardex-spec-label">0-100</span>
+              </div>
+              <div class="cardex-spec-item" style="background: #14151f;">
+                <span class="cardex-spec-value" style="color: #00F5D4;">1015</span>
+                <span class="cardex-spec-label">CH</span>
+              </div>
+              <div class="cardex-spec-item" style="background: #14151f;">
+                <span class="cardex-spec-value" style="color: #00F5D4;">6.5L</span>
+                <span class="cardex-spec-label">V12</span>
+              </div>
+              <div class="cardex-spec-item" style="background: #14151f;">
+                <span class="cardex-spec-value" style="color: #00F5D4;">500k</span>
+                <span class="cardex-spec-label">PRIX</span>
+              </div>
+              <div class="cardex-spec-item" style="background: #14151f;">
+                <span class="cardex-spec-value" style="color: #00F5D4;">98</span>
+                <span class="cardex-spec-label">OVR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Code Exporter Section -->
+    <section class="code-section">
+      <h2 style="margin-top:0;">📦 Exportateur de Code pour Vibe Coding</h2>
+      <div class="code-tabs">
+        <button class="code-tab-btn active" onclick="switchCodeTab('react')">React + Tailwind</button>
+        <button class="code-tab-btn" onclick="switchCodeTab('flutter')">Flutter Widget</button>
+        <button class="code-tab-btn" onclick="switchCodeTab('css')">Pure CSS System</button>
+        <button class="code-tab-btn" onclick="switchCodeTab('prompts')">Prompts IA (Bolt/Lovable)</button>
+      </div>
+
+      <div class="code-block-container">
+        <button class="copy-btn" id="copyCodeBtn">Copier le code</button>
+        <pre><code id="codeViewer">Chargement...</code></pre>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- LIQUID GLASS FLOATING TASKBAR DOCK (LIVE AT BOTTOM) -->
+  <div class="liquid-taskbar-wrapper">
+    <nav class="liquid-taskbar">
+      <div class="liquid-tab-group">
+        <button class="liquid-tab-item active" onclick="setActiveTab(this)">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span class="liquid-tab-label">Accueil</span>
+        </button>
+        <button class="liquid-tab-item" onclick="setActiveTab(this)">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M4 11h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1zm10 0h6a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1zM4 21h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1zm10 0h6a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1z"/></svg>
+          <span class="liquid-tab-label">Collection</span>
+        </button>
+      </div>
+
+      <div class="liquid-center-space"></div>
+
+      <div class="liquid-tab-group">
+        <button class="liquid-tab-item" onclick="setActiveTab(this)">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V18H8v2h8v-2h-3v-2.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+          <span class="liquid-tab-label">Succès</span>
+        </button>
+        <button class="liquid-tab-item" onclick="setActiveTab(this)">
+          <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg>
+          <span class="liquid-tab-label">Menu</span>
+        </button>
+      </div>
+
+      <!-- Elevated Central Action Button -->
+      <button class="liquid-central-btn" onclick="triggerCentralAction()">
+        <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 15.25a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z"/><path fill-rule="evenodd" d="M9 3a1 1 0 0 0-.8.4L6.6 5.6H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-11a2 2 0 0 0-2-2h-2.6l-1.6-2.2A1 1 0 0 0 15 3H9Zm3 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" clip-rule="evenodd"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Code copié dans le presse-papier ! 🚀</div>
+
+  <script>
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeToggleBtn');
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', nextTheme);
+    });
+
+    // 3D Tilt Effect on Mouse Move
+    const tiltCards = document.querySelectorAll('.cardex-card-tilt');
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const rotateX = (-y / rect.height) * 16;
+        const rotateY = (x / rect.width) * 16;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+
+    // Taskbar Interactive Logic
+    function setActiveTab(btn) {
+      document.querySelectorAll('.liquid-tab-item').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function triggerCentralAction() {
+      showToast("Bouton d'action central activé (ex: Caméra/Scanner) !");
+    }
+
+    // Code Snippets Storage
+    let codeSnippets = {
+      react: `// Composant Cardex & Taskbar (React + Tailwind CSS)
+import { CardexGlassCard, LiquidFloatingTaskbar } from './components/CardexReactTailwind';
+
+export default function App() {
+  const cardData = {
+    title: "911 GT3 RS",
+    subtitle: "Weissach Package",
+    imageUrl: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738",
+    badge: "PORSCHE",
+    countryFlag: "🇩🇪",
+    specs: [
+      { label: "KM/H", value: 312 },
+      { label: "0-100", value: "3.2s" },
+      { label: "CH", value: 525 }
+    ]
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white p-6 flex flex-col items-center">
+      <CardexGlassCard data={cardData} />
+      <LiquidFloatingTaskbar
+        tabs={[{id:'home', label:'Accueil', icon:'🏠'}]}
+        activeTabId="home"
+        onTabChange={(id) => console.log(id)}
+      />
+    </div>
+  );
+}`,
+      flutter: `// Widget Cardex & Taskbar (Flutter)
+import 'package:flutter/material.dart';
+import 'components/cardex_flutter.dart';
+
+class MyCardexScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: Stack(
+        children: [
+          Center(
+            child: CardexGlassCard(
+              title: '911 GT3 RS',
+              subtitle: 'Weissach Package',
+              imageUrl: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738',
+              badge: 'PORSCHE 🇩🇪',
+              specs: {'VITESSE': '312 km/h', '0-100': '3.2s', 'PUISSANCE': '525 CH'},
+            ),
+          ),
+          Positioned(
+            left: 16, right: 16, bottom: 20,
+            child: LiquidFloatingTaskbar(
+              currentIndex: 0,
+              onTabSelected: (index) => print(index),
+              onCentralAction: () => print('Camera Pressed'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}`,
+      css: `/* System Classes CSS Universelles */
+.cardex-glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 32px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
+.liquid-taskbar {
+  height: 72px;
+  border-radius: 9999px;
+  background: rgba(18, 18, 20, 0.70);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}`,
+      prompts: `# Prompt pour Bolt.new / Lovable.dev / Cursor
+"Crée un composant de carte de collection style 'Cardex Apple Liquid Glass' en React et Tailwind CSS.
+Applique un fond translucide bg-white/10, un backdrop-blur-xl, un rayon arrondi rounded-[32px] et une grille de 6 statistiques.
+Ajoute également une barre de navigation flottante (Liquid Floating Taskbar) en bas de page avec un bouton d'action central surélevé de 76px."`
+    };
+
+    let currentTab = 'react';
+    const codeViewer = document.getElementById('codeViewer');
+    codeViewer.textContent = codeSnippets.react;
+
+    function switchCodeTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.code-tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      codeViewer.textContent = codeSnippets[tab];
+    }
+
+    // Copy to Clipboard
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(codeSnippets[currentTab]).then(() => {
+        showToast("Code copié dans le presse-papier ! 🚀");
+      });
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>

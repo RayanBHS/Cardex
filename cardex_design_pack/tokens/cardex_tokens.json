@@ -1,0 +1,46 @@
+{
+  "name": "Cardex & Liquid Glass Design Tokens",
+  "version": "1.0.0",
+  "author": "Antigravity",
+  "colors": {
+    "primaryBlue": "#007AFF",
+    "primaryIndigo": "#5E5CE6",
+    "darkBg": "#000000",
+    "darkSurface": "#1C1C1E",
+    "darkTextPrimary": "#FFFFFF",
+    "darkTextSecondary": "#8E8E93",
+    "lightBg": "#F2F2F7",
+    "lightSurface": "#FFFFFF",
+    "lightTextPrimary": "#000000",
+    "lightTextSecondary": "#8E8E93",
+    "glassDarkBg": "rgba(255, 255, 255, 0.08)",
+    "glassDarkBorder": "rgba(255, 255, 255, 0.12)",
+    "glassLightBg": "rgba(255, 255, 255, 0.65)",
+    "glassLightBorder": "rgba(255, 255, 255, 0.40)",
+    "cyberBorderGradient": "linear-gradient(135deg, #FF2D55 0%, #5856D6 50%, #007AFF 100%)"
+  },
+  "radii": {
+    "xs": "8px",
+    "sm": "12px",
+    "md": "16px",
+    "lg": "24px",
+    "xl": "32px",
+    "pill": "9999px"
+  },
+  "blur": {
+    "glass": "20px",
+    "heavy": "30px",
+    "subtle": "10px"
+  },
+  "shadows": {
+    "glassDark": "0 12px 32px rgba(0, 0, 0, 0.45)",
+    "glassLight": "0 8px 24px rgba(0, 0, 0, 0.08)",
+    "centralButton": "0 8px 24px rgba(94, 92, 230, 0.35)"
+  },
+  "layout": {
+    "taskbarHeight": "72px",
+    "centralButtonSize": "76px",
+    "cardOuterRadius": "32px",
+    "cardInnerPhotoRadius": "16px"
+  }
+}
